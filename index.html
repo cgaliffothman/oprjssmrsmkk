@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Program Jabatan Sains Sosial</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom styles for A4 printing */
+        @media print {
+            @page {
+                size: A4;
+                margin: 1cm; /* Adjust margins as needed for A4 */
+            }
+            body {
+                margin: 0;
+                padding: 0;
+                -webkit-print-color-adjust: exact; /* Ensure background colors are printed */
+                color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .report-container {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .content-editable-field,
+            textarea,
+            select,
+            input {
+                border: none !important; /* Remove borders for printing */
+                padding: 0 !important;
+                background-color: transparent !important;
+            }
+            /* Ensure images print correctly */
+            .image-placeholder {
+                border: 1px solid #ccc; /* Keep a subtle border for placeholders */
+                height: 150px; /* Adjust height for printing */
+                width: 100%; /* Adjust width for printing */
+                margin-bottom: 0.5rem;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                margin-top: 0.5rem;
+                margin-bottom: 0.5rem;
+            }
+        }
+        /* Basic styling for editable fields */
+        .content-editable-field,
+        textarea {
+            min-height: 3rem; /* Ensure some height for empty fields */
+            padding: 0.5rem;
+            border: 1px solid #d1d5db; /* Light gray border */
+            border-radius: 0.375rem; /* Rounded corners */
+            background-color: #fff; /* White background */
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+        .content-editable-field:focus,
+        textarea:focus,
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #3b82f6; /* Blue border on focus */
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); /* Light blue shadow on focus */
+        }
+        .image-placeholder {
+            border: 2px dashed #d1d5db; /* Dashed border for image placeholders */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #6b7280;
+            height: 180px; /* Fixed height for consistency */
+            background-color: #e5e7eb; /* Light grey background */
+            border-radius: 0.5rem;
+            overflow: hidden; /* Hide overflow if image is dragged */
+        }
+        .image-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Ensure image fits within bounds */
+        }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="report-container bg-white shadow-lg rounded-lg p-8 mx-auto max-w-4xl border border-gray-200">
+
+        <!-- Header Section -->
+        <div class="flex flex-col items-center mb-6">
+            <img src="https://upload.wikimedia.org/wikipedia/ms/thumb/3/3b/MRSM_Logo.jpg/250px-MRSM_Logo.jpg" alt="MRSM Logo" class="w-24 h-auto mb-3 rounded-full shadow-md">
+            <h1 class="text-3xl font-extrabold text-gray-800 text-center leading-tight">Laporan Program Jabatan Sains Sosial, MRSM Kota Kinabalu</h1>
+        </div>
+
+        <hr class="my-6 border-t-2 border-blue-200">
+
+        <!-- Program Details Section -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Butiran Program</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                    <label for="programName" class="block text-sm font-medium text-gray-700 mb-1">Nama Program:</label>
+                    <div id="programName" contenteditable="true" class="content-editable-field w-full text-gray-900 rounded-md">
+                        Program Pembangunan Sosial MRSM
+                    </div>
+                </div>
+                <div>
+                    <label for="programDate" class="block text-sm font-medium text-gray-700 mb-1">Tarikh:</label>
+                    <input type="date" id="programDate" value="2025-08-15" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900">
+                </div>
+                <div>
+                    <label for="programTime" class="block text-sm font-medium text-gray-700 mb-1">Masa:</label>
+                    <input type="time" id="programTime" value="09:00" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900">
+                </div>
+                <div class="md:col-span-2 lg:col-span-1">
+                    <label for="programPlace" class="block text-sm font-medium text-gray-700 mb-1">Tempat:</label>
+                    <select id="programPlace" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900">
+                        <option value="Jabatan Sains Sosial">Jabatan Sains Sosial</option>
+                        <option value="Gizmo">Gizmo</option>
+                        <option value="Bilik Mesyuarat">Bilik Mesyuarat</option>
+                        <option value="DK1">DK1</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-6 border-t-2 border-blue-200">
+
+        <!-- Objective Section -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-blue-700 mb-3">Objektif Program</h2>
+            <div id="programObjective" contenteditable="true" class="content-editable-field w-full text-gray-900 rounded-md">
+                <ul>
+                    <li>Meningkatkan kesedaran pelajar tentang kepentingan sains sosial dalam kehidupan harian.</li>
+                    <li>Memberi pendedahan kepada pelajar mengenai pelbagai kerjaya dalam bidang sains sosial.</li>
+                    <li>Menggalakkan pemikiran kritis dan analitikal dalam kalangan pelajar melalui aktiviti interaktif.</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="my-6 border-t-2 border-blue-200">
+
+        <!-- People Involved Section -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-blue-700 mb-3">Orang Yang Terlibat</h2>
+            <div id="peopleInvolved" contenteditable="true" class="content-editable-field w-full text-gray-900 rounded-md">
+                <ul>
+                    <li>Pelajar Tingkatan 4 dan 5 MRSM Kota Kinabalu (50 orang)</li>
+                    <li>Guru-guru Jabatan Sains Sosial</li>
+                    <li>Penceramah Jemputan: Dr. Nurul Huda Binti Abdullah</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="my-6 border-t-2 border-blue-200">
+
+        <!-- Activity Summary Section -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-blue-700 mb-3">Rumusan Aktiviti/Program</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="findingsSummary" class="block text-sm font-medium text-gray-700 mb-1">Dapatan:</label>
+                    <div id="findingsSummary" contenteditable="true" class="content-editable-field w-full text-gray-900 rounded-md">
+                        <ul>
+                            <li>Program berjalan lancar dan mendapat sambutan yang baik.</li>
+                            <li>Pelajar menunjukkan minat yang tinggi dalam sesi soal jawab.</li>
+                            <li>Kefahaman pelajar mengenai topik-topik sains sosial meningkat secara signifikan.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <label for="actionsSummary" class="block text-sm font-medium text-gray-700 mb-1">Tindakan Susulan:</label>
+                    <div id="actionsSummary" contenteditable="true" class="content-editable-field w-full text-gray-900 rounded-md">
+                        <ul>
+                            <li>Merancang bengkel lanjutan mengenai aplikasi sains sosial dalam kerjaya.</li>
+                            <li>Mewujudkan kelab sains sosial di MRSM Kota Kinabalu.</li>
+                            <li>Mengumpul maklum balas terperinci untuk penambahbaikan program akan datang.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-6 border-t-2 border-blue-200">
+
+        <!-- Image Placeholders Section -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-blue-700 mb-3">Galeri Gambar</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="image-placeholder">
+                    <span class="text-center">Sila seret & lepas atau klik untuk muat naik gambar di sini</span>
+                    <input type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="previewImage(event, this.parentElement)">
+                </div>
+                <div class="image-placeholder">
+                    <span class="text-center">Sila seret & lepas atau klik untuk muat naik gambar di sini</span>
+                    <input type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="previewImage(event, this.parentElement)">
+                </div>
+                <div class="image-placeholder">
+                    <span class="text-center">Sila seret & lepas atau klik untuk muat naik gambar di sini</span>
+                    <input type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="previewImage(event, this.parentElement)">
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-6 border-t-2 border-blue-200">
+
+        <!-- Prepared By Section -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-blue-700 mb-3">Disediakan Oleh</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="preparedByName" class="block text-sm font-medium text-gray-700 mb-1">Nama:</label>
+                    <select id="preparedByName" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900">
+                        <option value="Mohammad Aliff bin Othman">Mohammad Aliff bin Othman</option>
+                        <option value="Ahmad Farhan bin Selamat">Ahmad Farhan bin Selamat</option>
+                        <option value="Basirah Binti Othman">Basirah Binti Othman</option>
+                        <option value="Datu Dickwill Bin Datu Abidin">Datu Dickwill Bin Datu Abidin</option>
+                        <option value="Ermie Binti Eddy">Ermie Binti Eddy</option>
+                        <option value="Farell Binti Zaitol">Farell Binti Zaitol</option>
+                        <option value="Ghani Bin Maruji">Ghani Bin Maruji</option>
+                        <option value="Mohammad Hafiza Bin Hasni">Mohammad Hafiza Bin Hasni</option>
+                        <option value="Mohd Hasrul Bin Jakir">Mohd Hasrul Bin Jakir</option>
+                        <option value="Mohd Khairul Anwar Bin Rifin">Mohd Khairul Anwar Bin Rifin</option>
+                        <option value="Dr. Mohd Mahadzir Rahimi bin Mohamed Nawi">Dr. Mohd Mahadzir Rahimi bin Mohamed Nawi</option>
+                        <option value="Mohd Zul Fadlan Bin Abu Hassan">Mohd Zul Fadlan Bin Abu Hassan</option>
+                        <option value="Muhammad Asmawi Bin Awang">Muhammad Asmawi Bin Awang</option>
+                        <option value="Muhammad Azfar Bin Dolmat">Muhammad Azfar Bin Dolmat</option>
+                        <option value="Nurmiyati Binti Ab. Hamid">Nurmiyati Binti Ab. Hamid</option>
+                        <option value="Raindy Anduroh">Raindy Anduroh</option>
+                        <option value="Rianty binti Alik">Rianty binti Alik</option>
+                        <option value="Ronnie Bin Sinin">Ronnie Bin Sinin</option>
+                        <option value="Suzie Ambrong">Suzie Ambrong</option>
+                        <option value="Syukree Syah Bin Ag Besar">Syukree Syah Bin Ag Besar</option>
+                        <option value="Putri Hidayatul Istiqamah Husain">Putri Hidayatul Istiqamah Husain</option>
+                        <option value="Priscilla binti Freddy">Priscilla binti Freddy</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="preparedByPosition" class="block text-sm font-medium text-gray-700 mb-1">Jawatan:</label>
+                    <select id="preparedByPosition" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-gray-900">
+                        <option value="Ketua Jabatan">Ketua Jabatan</option>
+                        <option value="Guru Kanan">Guru Kanan</option>
+                        <option value="Penyelaras Subjek">Penyelaras Subjek</option>
+                        <option value="Guru">Guru</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Print Button -->
+        <div class="text-center no-print mt-8">
+            <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform transition duration-300 ease-in-out hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                Cetak Laporan (PDF)
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to handle image preview
+        function previewImage(event, parentElement) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Remove existing image or text
+                    parentElement.innerHTML = '';
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = "Uploaded Image";
+                    parentElement.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Add drag and drop functionality
+        document.querySelectorAll('.image-placeholder').forEach(placeholder => {
+            placeholder.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                placeholder.classList.add('border-blue-500', 'bg-blue-50');
+            });
+
+            placeholder.addEventListener('dragleave', () => {
+                placeholder.classList.remove('border-blue-500', 'bg-blue-50');
+            });
+
+            placeholder.addEventListener('drop', (e) => {
+                e.preventDefault();
+                placeholder.classList.remove('border-blue-500', 'bg-blue-50');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    const file = files[0];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            placeholder.innerHTML = ''; // Clear existing content
+                            const img = document.createElement('img');
+                            img.src = event.target.result;
+                            img.alt = "Uploaded Image";
+                            placeholder.appendChild(img);
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        console.error('File dropped is not an image.');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
